@@ -48,12 +48,10 @@ getFilename (const struct Filename* name)
   *b = '\0';
 
   for (b = buf; *b; b++)
-    if (*b >= '\x41' && *b <= '\x5A')
-      *b -= '\x41' - 'a';
+    if ((*b | 0x20) >= '\x61' && (*b | 0x20) <= '\x7A')
+      *b ^= '\x20';
     else if (*b >= '\xC1' && *b <= '\xDA')
-      *b -= '\xC1' - 'A';
-    else if (*b >= '\x61' && *b <= '\x7A')
-      *b -= '\x61' - 'A';
+      *b ^= '\x80';
     else if (*b < '\x20' || *b > '\x5F')
       *b = '_'; /* non-ASCII character */
 
