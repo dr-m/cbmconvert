@@ -96,7 +96,7 @@ some examples include:
 
 Some warnings may be emitted or omitted depending on compiler
 optimizations. You may get different results if you additionally
-enable some optimizations, such as `-O2` or the GCC specific `-Og`.
+enable some optimizations, such as `-O2` or `-Og`.
 
 ## Instrumentation and Test Coverage
 
@@ -106,6 +106,10 @@ may specify some `CMAKE_C_FLAGS`. Examples include:
 * `-fsanitize=undefined` (GCC and Clang; environment variable `UBSAN_OPTIONS`)
 * `-fsanitize=memory` (Clang; environment variable `MSAN_OPTIONS`)
 * `--coverage` (GCC code coverage; invoke `gcov` on the `*.gcno` files)
+
+Beware that combining instrumentation with options such as `-Og` may
+hide some genuine errors or trigger bogus compiler warnings or
+run-time errors.
 
 For the sanitizers, you may want to specify a file name prefix `log_path`
 for any error messages, instead of having them written via the standard error
