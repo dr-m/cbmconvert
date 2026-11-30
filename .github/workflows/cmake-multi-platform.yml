@@ -29,7 +29,7 @@ jobs:
             c_compiler: cl
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Set reusable strings
       id: strings
@@ -57,7 +57,7 @@ jobs:
       if: runner.os == 'Windows' && matrix.build_type == 'Release'
 
     - name: 'Upload Artifact'
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: Windows installation
         path: ${{ steps.strings.outputs.build-output-dir }}/cbmconvert*.msi
