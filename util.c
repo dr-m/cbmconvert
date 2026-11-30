@@ -33,27 +33,29 @@
 const char*
 getFilename (const struct Filename* name)
 {
-  static char buf[sizeof(name->name) + 5];
-  int i;
+  static char buf[sizeof name->name + 5];
+  char *b;
 
   if (!name)
     return 0;
 
   /* remove trailing shifted spaces */
+  memcpy(buf, name->name, sizeof name->name);
+  b = &buf[sizeof name->name];
+  *b = '\0';
+  while (b > buf && *b == '\xA0')
+    b--;
+  *b = '\0';
 
-  for (i = sizeof(name->name); i-- && name->name[i] == 0xA0; );
-  buf [++i] = 0;
-  while (i--)
-    if (name->name[i] >= 0x41 && name->name[i] <= 0x5A)
-      buf[i] = (char) (name->name[i] - 0x41 + 'a');
-    else if (name->name[i] >= 0xC1 && name->name[i] <= 0xDA)
-      buf[i] = (char) (name->name[i] - 0xC1 + 'A');
-    else if (name->name[i] >= 0x61 && name->name[i] <= 0x7A)
-      buf[i] = (char) (name->name[i] - 0x61 + 'A');
-    else if (name->name[i] >= 0x20 && name->name[i] <= 0x5F)
-      buf[i] = (char) name->name[i];
-    else
-      buf[i] = '_'; /* non-ASCII character */
+  for (b = buf; *b; b++)
+    if (*b >= '\x41' && *b <= '\x5A')
+      *b -= '\x41' - 'a';
+    else if (*b >= '\xC1' && *b <= '\xDA')
+      *b -= '\xC1' - 'A';
+    else if (*b >= '\x61' && *b <= '\x7A')
+      *b -= '\x61' - 'A';
+    else if (*b < '\x20' || *b > '\x5F')
+      *b = '_'; /* non-ASCII character */
 
   switch (name->type) {
   case NUL:
