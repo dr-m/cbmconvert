@@ -408,7 +408,7 @@ GetStartPos (void)
  * "A Technique for High Performance Data Compression" from IEEE Computer
  * June 1984
  *
- * This implemention reserves code 256 to indicate the end of a crunched
+ * This implementation reserves code 256 to indicate the end of a crunched
  * file, and code 257 was reserved for future considerations. Codes grow
  * up to 12 bits and then stay there. There is no reset of the string
  * table.
